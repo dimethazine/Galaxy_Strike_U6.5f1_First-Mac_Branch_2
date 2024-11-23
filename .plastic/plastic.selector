@@ -1,0 +1,4 @@
+repository "Galaxy_Strike_U6.5f1_Desktop@royk33776@cloud"
+  path "/"
+    br "/main"
+    co "/main"
