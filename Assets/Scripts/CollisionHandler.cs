@@ -2,19 +2,12 @@ using UnityEngine;
 
 public class CollisionHandler : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-    }
+    [SerializeField] GameObject destroyedVFX;
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Hit: " + other.gameObject.name);
+        // Debug.Log("Hit: " + other.gameObject.name);
+        Instantiate(destroyedVFX, this.transform.position, Quaternion.identity);
+        Destroy(this.gameObject);
     }
 }
