@@ -1393,13 +1393,20 @@ PlayableDirector:
   m_ExposedReferences:
     m_References:
     - 0555f9abc6c84440d96df51385b04f9d: {fileID: 874671697}
+    - 6b00f2bb9f4b2448b80e5b4b6ef23683: {fileID: 874671697}
+    - ddcd5f310e1774bd8bd727cf10c17382: {fileID: 874671697}
     - c21c604adf23449a89d5f837392946b3: {fileID: 612287112}
     - c64871d06b3f940beb7c4b23fbdf7671: {fileID: 1560087054}
     - 18630807200f94073a1bcae06dce566c: {fileID: 612287112}
     - 44e0192f6d803402595409abec069f5a: {fileID: 2034150296}
     - 070435157f2f64ec49d2e0e23e7fdde1: {fileID: 612287112}
+    - 256355ce6272e4f38b4be170fb95ca70: {fileID: 874671697}
     - 21c35ed1751d34d4fa13e4755fbfbf75: {fileID: 470492763}
+    - f17e652f2648a4129acaa0c4c06d637d: {fileID: 874671697}
+    - b8349451dd3db4b12816c733d5d6c04d: {fileID: 874671697}
     - 1c9c3c9c4d5b34c04b1404fb904279b2: {fileID: 0}
+    - ab86d7c62eb8b4fbcb19eb4572cc8596: {fileID: 874671697}
+    - 7dc64735d6bf442c79e136328d24b244: {fileID: 874671697}
 --- !u!4 &1032684604
 Transform:
   m_ObjectHideFlags: 0
@@ -1497,12 +1504,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1236529775}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -118.90029, y: -346.42184, z: 586.1651}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1066.8413, y: -557.18274, z: 916.33307}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1794085011}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1236529778
 MonoBehaviour:
@@ -2132,6 +2139,39 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1675500348}
   m_CullTransparentMesh: 1
+--- !u!1 &1794085010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1794085011}
+  m_Layer: 0
+  m_Name: Managers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1794085011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794085010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 947.94104, y: 210.76086, z: -330.16797}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2009019738}
+  - {fileID: 1236529777}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1804821132 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 76234257643600390, guid: 808af20310e05412baf8927b325825eb, type: 3}
@@ -2169,6 +2209,60 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &2009019737
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2009019738}
+  - component: {fileID: 2009019739}
+  m_Layer: 0
+  m_Name: Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2009019738
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2009019737}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1794085011}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2009019739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2009019737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96da5d401d441426891df58186e0f4f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timelineTextLines:
+  - We're glad to have you here Lieutenant.  We could really use your help!
+  - Like shooting fish in a barrel!
+  - It's a trap! Get out of here.
+  - Crikey! Looks like you could use a hand.
+  - Never thought I'd see your face around here general...
+  - Righteo let's finish this once and for all.
+  - Struth! Looks like the galaxy just got a little more safe.
+  - Yeeeehaw!! You did it!
+  dialogueText: {fileID: 0}
 --- !u!1 &2034150296 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1345079844995543292, guid: 32d50e270b3f44718a226c6ce4cad9dc, type: 3}
@@ -2611,6 +2705,6 @@ SceneRoots:
   - {fileID: 1606602946188742243}
   - {fileID: 1593516601}
   - {fileID: 948447151}
-  - {fileID: 1236529777}
   - {fileID: 694489860}
   - {fileID: 682151223}
+  - {fileID: 1794085011}
