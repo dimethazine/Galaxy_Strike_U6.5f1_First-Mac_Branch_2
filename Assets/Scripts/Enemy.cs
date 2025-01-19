@@ -18,9 +18,22 @@ public class Enemy : MonoBehaviour
         healthManager = new HealthManager(hitPoints, destroyedVFX, this.gameObject, scoreboard, scoreValue);
     }
 
+    public void TakeDamage(int damage)
+    {
+        Debug.Log($"Enemy.cs - Enemy {name} taking {damage} damage.");
+        healthManager.ProcessHit(damage);
+    }
+
     private void OnParticleCollision(GameObject other)
     {
-        healthManager.ProcessHit();
+        Debug.Log($"Enemy.cs - Collision detected with: {other.name}");
+        var damageComponent = other.GetComponent<DamageComponent>();
+        if (damageComponent != null)
+        {
+            Debug.Log($"Enemy.cs - DamageComponent found on: {other.name}");
+            int damage = damageComponent.GetDamage();
+            TakeDamage(damage);
+        }
     }
 
     // private void ProcessHit()
