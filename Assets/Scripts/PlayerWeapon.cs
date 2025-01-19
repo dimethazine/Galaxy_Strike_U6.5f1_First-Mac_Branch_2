@@ -21,6 +21,7 @@ public class PlayerWeapon : MonoBehaviour
         playerLeveling = GetComponent<PlayerLeveling>();
     }
 
+
     private void Update()
     {
         ProcessFiring();
