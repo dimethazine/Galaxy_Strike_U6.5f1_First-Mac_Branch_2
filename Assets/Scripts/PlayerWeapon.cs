@@ -6,6 +6,9 @@ using static UnityEngine.ParticleSystem;
 
 public class PlayerWeapon : MonoBehaviour
 {
+    // [SerializeField] GameObject laserPrefab; // prefab for new laser emitter
+
+    // [SerializeField] Transform laserParent; // Parent object to keep heirarchy for lasers
     [SerializeField] GameObject[] lasers;
     [SerializeField] RectTransform crosshair;
     [SerializeField] Transform targetPoint;
@@ -13,12 +16,23 @@ public class PlayerWeapon : MonoBehaviour
     bool isFiring = false;
     [SerializeField] float fireRate = 5f; // Time between shots
     private float nextFireTime = 0f;
-    PlayerLeveling playerLeveling;
+    BuffManager buffManager;
+
 
     private void Start()
     {
         Cursor.visible = false;
-        playerLeveling = GetComponent<PlayerLeveling>();
+        // playerLeveling = GetComponent<PlayerLeveling>();
+        buffManager = GetComponent<BuffManager>();
+        if (buffManager == null)
+        {
+            Debug.LogError("PlayerWeapon.cs - BuffManager component is missing! Please attach it to the player.");
+        }
+
+        if (buffManager != null)
+        {
+            fireRate = buffManager.CurrentFireRate;
+        }
     }
 
 
@@ -36,6 +50,13 @@ public class PlayerWeapon : MonoBehaviour
 
     void ProcessFiring()
     {
+
+        if (buffManager == null)
+        {
+            Debug.LogWarning("PlayerWeapon.cs - BuffManager is null, skipping firing logic.");
+            return;
+        }
+
         if (isFiring && Time.time >= nextFireTime)
         {
             foreach (GameObject laser in lasers)
@@ -43,14 +64,13 @@ public class PlayerWeapon : MonoBehaviour
                 var particleSystem = laser.GetComponent<ParticleSystem>();
                 if (particleSystem != null)
                 {
-                    particleSystem.Emit(1); // manually emit one particle
+                    particleSystem.Emit(1); // manually emit one particle per laser
 
                     var damageComponent = laser.GetComponent<DamageComponent>();
-                    Debug.Log($"Laser fired with damage: {playerLeveling.GetCurrentDamage()}");
 
                     if (damageComponent != null)
                     {
-                        damageComponent.SetDamage(playerLeveling.GetCurrentDamage());
+                        damageComponent.SetDamage(Mathf.RoundToInt(buffManager.CurrentDamage));
                     }
                 }
             }
@@ -68,42 +88,36 @@ public class PlayerWeapon : MonoBehaviour
         }
     }
 
-    // void ProcessFiring()
-    // {
-    //     if (isFiring && Time.time >= nextFireTime)
-    //     {
-    //         foreach (GameObject laser in lasers)
-    //         {
-    //             var emissionModule = laser.GetComponent<ParticleSystem>().emission;
-    //             emissionModule.enabled = isFiring;
-
-    //             var damageComponent = laser.GetComponent<DamageComponent>();
-    //             if (damageComponent != null)
-    //             {
-    //                 Debug.Log($"Laser damage set to: {playerLeveling.GetCurrentDamage()}");
-    //                 damageComponent.SetDamage(playerLeveling.GetCurrentDamage());
-    //             }
-    //         }
-    //         nextFireTime = Time.time + fireRate; // Cooldown timer
-    //     }
-    //     else if (!isFiring)
-    //     {
-    //         foreach (GameObject laser in lasers)
-    //         {
-    //             var emissionModule = laser.GetComponent<ParticleSystem>().emission;
-    //             emissionModule.enabled = false;
-    //         }
-    //     }
-    // }
-
-    public void UpdateFireRate()
+    public void AddLaser(GameObject newLaser)
     {
-        Debug.Log($"PlayerWeapon.cs - UpdateFireRate() called");
-        if (playerLeveling != null)
-        {
-            fireRate = Mathf.Max(0.1f, 0.5f - (playerLeveling.GetLevel() * 0.01f));
-            Debug.Log($"PlayerWeapon.cs - Updated fire rate: {fireRate} seconds between shots.");
-        }
+        var tempLasers = new GameObject[lasers.Length + 1];
+        lasers.CopyTo(tempLasers, 0);
+        tempLasers[lasers.Length] = newLaser;
+        lasers = tempLasers;
+        Debug.Log($"PlayerWeapon.cs - Added laser emitter: {newLaser.name}");
+    }
+
+    public void RemoveLaser(GameObject laserToRemove)
+    {
+        lasers = System.Array.FindAll(lasers, laser => laser != laserToRemove);
+        Debug.Log($"PlayerWeapon.cs - Removed laser emitter: {laserToRemove.name}");
+    }
+
+    public void IncreaseDamage()
+    {
+        Debug.Log($"PlayerWeapon.cs - IncreasedFireRate() called");
+        buffManager.IncreaseDamageMultiplier(0.2f);
+        // if (buffManager != null)
+        // {
+        //     fireRate = Mathf.Max(0.1f, 0.5f - (buffManager.GetLevel() * 0.01f));
+        //     Debug.Log($"PlayerWeapon.cs - Updated fire rate: {fireRate} seconds between shots.");
+        // }
+    }
+
+    public void IncreaseFireRate()
+    {
+        buffManager.IncreaseFireRateMultiplier(0.1f);
+        Debug.Log($"PlayerWeapon.cs - Fire rate updated to {fireRate}");
     }
 
 

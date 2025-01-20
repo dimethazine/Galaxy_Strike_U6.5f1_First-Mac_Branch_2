@@ -4,8 +4,12 @@ public class PlayerLeveling : MonoBehaviour
 {
   private int level = 1;
   private int experience = 0;
-  private int damageIncreasePerLevel = 5;
-  private int baseDamage = 10;
+  BuffManager buffManager;
+
+  public void Start()
+  {
+    buffManager = GetComponent<BuffManager>();
+  }
 
   public void AddExperience(int amount)
   {
@@ -19,27 +23,30 @@ public class PlayerLeveling : MonoBehaviour
     if (experience >= experienceToNextLevel)
     {
       level++;
-      Debug.Log($"PlayerLeveling.cs - You have leveled up to level {level}! You now do {GetCurrentDamage()} damage!");
-      OnLevelUp();
+      Debug.Log($"PlayerLeveling.cs - You have leveled up to level {level}!");
+      // OnLevelUp();
+
+      buffManager.IncreaseDamageMultiplier(0.5f);
+      buffManager.IncreaseFireRateMultiplier(0.05f);
     }
   }
 
-  public void OnLevelUp()
-  {
-    var playerWeapon = GetComponent<PlayerWeapon>();
-    if (playerWeapon != null)
-    {
-      playerWeapon.UpdateFireRate();
-    }
-  }
+  // public void OnLevelUp()
+  // {
+  //   var playerWeapon = GetComponent<PlayerWeapon>();
+  //   if (playerWeapon != null)
+  //   {
+  //     playerWeapon.IncreaseFireRate();
+  //   }
+  // }
 
-  public int GetLevel()
-  {
-    return level;
-  }
+  // public int GetLevel()
+  // {
+  //   return level;
+  // }
 
-  public int GetCurrentDamage()
-  {
-    return baseDamage + (damageIncreasePerLevel * (level - 1));
-  }
+  // public int GetCurrentDamage()
+  // {
+  //   return baseDamage + (damageIncreasePerLevel * (level - 1));
+  // }
 }
