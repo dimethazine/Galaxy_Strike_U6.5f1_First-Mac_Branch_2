@@ -56,6 +56,8 @@ public class PlayerWeapon : MonoBehaviour
         crosshair.position = Input.mousePosition;
     }
 
+
+
     void AimLasers()
     {
         foreach (GameObject laser in lasers)
